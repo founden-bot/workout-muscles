@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout muscle map | Humanome</title>
+<style>
+  body{max-width:640px;margin:auto;padding:16px;font:16px/1.5 system-ui;color:#19191c;background:white}
+  h1{font-size:1.55rem;letter-spacing:-.03em}
+  label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  input{font:inherit;max-width:4em;padding:8px;border:1px solid #bbb;border-radius:8px}
+  a{color:inherit}p{margin:12px 0}
+</style>
+<h1>What did these sets work?</h1>
+<p>Change the counts or tap a muscle. Try three rows and two face pulls, then check the rhomboids in the muscle list.</p>
+<label>Seated cable rows <input id="rows" type="number" min="1" max="99" value="3"></label>
+<label>Face pulls <input id="pulls" type="number" min="1" max="99" value="2"></label>
+<p id="selection" aria-live="polite"></p>
+<workout-muscles compare></workout-muscles>
+<p>Works offline. For the optional deep preview, serve this folder on localhost. <a href="https://humanome.co/muscle-map/developers?utm_source=starter&amp;utm_medium=html&amp;utm_campaign=workout">Compare the free map and the offline kit</a></p>
+<script src="../workout_muscles/workout-muscles.js"></script>
+<script>
+  const map = document.querySelector("workout-muscles");
+  const selection = document.querySelector("#selection");
+  function update() {
+    selection.textContent = "";
+    map.sets = [
+      ["Seated_Cable_Rows", document.querySelector("#rows").valueAsNumber],
+      ["Face_Pull", document.querySelector("#pulls").valueAsNumber]
+    ];
+  }
+  document.addEventListener("input", update);
+  map.addEventListener("muscle-select", e => {
+    const {id, row} = e.detail;
+    selection.textContent = id + " · " + (row?.points ?? 0) + " points";
+  });
+  update();
+</script>
+</html>
