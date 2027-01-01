@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "workout-muscles"
-version = "1.0.0"
+version = "1.0.1"
 description = "Interactive workout muscle maps from sets, Hevy workouts or CSV for Jupyter, Streamlit and HTML"
 requires-python = ">=3.10"
 authors = [{name="Humanome"}]

@@ -1434,7 +1434,7 @@ small[hidden]{display:none}summary{cursor:pointer;min-height:44px;text-decoratio
       detail.setAttribute("aria-live", "polite");
       list.append(el("summary", "All muscles worked (" + data.muscles.length + ")"));
       const show = (id, report) => {
-        this.selected = id;
+        if (report) this.selected = id;
         const row = data.muscles.find((r) => r.id === id);
         detail.replaceChildren(el("strong", regionName(id)));
         if (!row) detail.append(el("div", "No sets counted here."));
@@ -1467,7 +1467,9 @@ small[hidden]{display:none}summary{cursor:pointer;min-height:44px;text-decoratio
         b.append(el("strong", String(r.points)));
         list.append(b);
       }
-      const selected = data.muscles.find((m) => m.id === this.selected && visible.has(m.id)) ?? data.muscles.find((m) => visible.has(m.id));
+      const chosen = data.muscles.find((m) => m.id === this.selected);
+      if (!chosen) this.selected = null;
+      const selected = chosen ?? data.muscles.find((m) => visible.has(m.id));
       if (selected) show(selected.id, false);
       else detail.append(el("div", "No highlighted muscle in this layer. Check the muscle list below."));
       box.append(

@@ -2,7 +2,7 @@
 
 Turn exercise names and working sets into an interactive front and back map. Tap a muscle to see which lifts contributed. Use your own set log, a Hevy workout object or a selection of CSV rows. The surface map runs locally with no account, dependencies or API calls.
 
-[Open the runnable notebook in Colab](https://colab.research.google.com/github/founden-bot/workout-muscles/blob/main/examples/workout.ipynb) · [Download the project](https://github.com/founden-bot/workout-muscles/releases/latest) · [Try the workout editor](https://humanome.co/muscle-map/workout?utm_source=workout-muscles&utm_medium=readme&utm_campaign=workout)
+[Change the sets in a live example](https://founden-bot.github.io/workout-muscles/examples/) · [Open the runnable notebook in Colab](https://colab.research.google.com/github/founden-bot/workout-muscles/blob/main/examples/workout.ipynb) · [Download the project](https://github.com/founden-bot/workout-muscles/releases/latest) · [Try the workout editor](https://humanome.co/muscle-map/workout?utm_source=workout-muscles&utm_medium=readme&utm_campaign=workout)
 
 ![Interactive front and back map of three sets of cable rows and two sets of face pulls](examples/workout.png)
 
@@ -11,7 +11,7 @@ Turn exercise names and working sets into an interactive front and back map. Tap
 Install the wheel from this release or run `python -m pip install .` from the extracted source directory.
 
 ```sh
-python -m pip install https://github.com/founden-bot/workout-muscles/releases/download/v1.0.0/workout_muscles-1.0.0-py3-none-any.whl
+python -m pip install https://github.com/founden-bot/workout-muscles/releases/download/v1.0.1/workout_muscles-1.0.1-py3-none-any.whl
 ```
 
 In a trusted Jupyter notebook, run this cell. In a script, open the saved HTML in a browser.

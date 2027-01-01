@@ -21,16 +21,20 @@
 <script>
   const map = document.querySelector("workout-muscles");
   const selection = document.querySelector("#selection");
+  let selected;
   function update() {
     selection.textContent = "";
     map.sets = [
       ["Seated_Cable_Rows", document.querySelector("#rows").valueAsNumber],
       ["Face_Pull", document.querySelector("#pulls").valueAsNumber]
     ];
+    const row = map.breakdown.muscles.find(item => item.id === selected);
+    if (row && !map.breakdown.skipped.length) selection.textContent = row.id + " · " + row.points + " points";
   }
   document.addEventListener("input", update);
   map.addEventListener("muscle-select", e => {
     const {id, row} = e.detail;
+    selected = id;
     selection.textContent = id + " · " + (row?.points ?? 0) + " points";
   });
   update();
